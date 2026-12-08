@@ -12,3 +12,13 @@ def create_task(task: schemas.TaskCreate, db: Session = Depends(get_db)):
     db.add(t); db.commit(); db.refresh(t); return t 
 @app.get('/tasks/', response_model=list[schemas.TaskResponse]) 
 def read_tasks(db: Session = Depends(get_db)): return db.query(models.Task).all()
+
+@app.patch("/tasks/{task_id}/complete", response_model=schemas.TaskResponse)
+def complete_task(task_id: int, db: Session = Depends(get_db)):
+    t = db.query(models.Task).filter(models.Task.id == task_id).first()
+    t.completed = True; db.commit(); db.refresh(t); return t
+
+@app.delete("/tasks/{task_id}")
+def delete_task(task_id: int, db: Session = Depends(get_db)):
+    t = db.query(models.Task).filter(models.Task.id == task_id).first()
+    db.delete(t); db.commit(); return {"deleted": task_id}
