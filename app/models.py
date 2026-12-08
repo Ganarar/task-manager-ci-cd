@@ -5,4 +5,5 @@ class Task(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, index=True, nullable=False)
     description = Column(String, default="")
+    priority = Column(String, default="medium")
     completed = Column(Boolean, default=False)
