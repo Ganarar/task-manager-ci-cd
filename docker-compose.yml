@@ -1,0 +1,9 @@
+services:
+  web:
+    image: ghcr.io/ganarar/task-manager-ci-cd:latest
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
