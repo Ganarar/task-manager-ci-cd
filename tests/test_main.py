@@ -13,3 +13,6 @@ def test_complete_and_delete():
     tid = r.get("id")
     assert client.patch(f"/tasks/{tid}/complete").json()["completed"] is True
     assert client.delete(f"/tasks/{tid}").status_code == 200
+def test_stats():
+    r = client.get("/stats")
+    assert r.status_code == 200 and "total" in r.json()
